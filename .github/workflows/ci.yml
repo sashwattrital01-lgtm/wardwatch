@@ -1,0 +1,50 @@
+name: Verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: '0.13.7'
+      - run: uv sync --locked --python 3.11
+      - run: uv run --locked ruff check .
+      - run: uv run --locked ruff format --check .
+      - run: uv run --locked pytest -q
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Build the production client and exercise the real service
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+          npx playwright install --with-deps chromium
+          npm test
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker build -t portfolio-app .
+      - name: Check the bundled UI and API inside the image
+        run: |
+          docker run -d --name replay -p 127.0.0.1:8000:8000 portfolio-app
+          trap 'docker logs replay; docker stop replay' EXIT
+          curl -fsS --retry 15 --retry-delay 2 --retry-connrefused http://127.0.0.1:8000/health
+          curl -fsS http://127.0.0.1:8000/ | grep 'id="root"'
+          curl -fsS http://127.0.0.1:8000/api/v1/replay | python -c "import sys,json; d=json.load(sys.stdin); assert len(d['rows'])==d['summary']['n']>0"
