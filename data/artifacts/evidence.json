@@ -1,0 +1,903 @@
+{
+  "dataset_id": "ua7e-t2fy",
+  "eda_highlights": {
+    "global_regimes_model_panel": {
+      "early_ramp_pre_2022_02": {
+        "blank_admissions": 91,
+        "date_max": "2022-01-29",
+        "date_min": "2020-08-08",
+        "mean_admissions": 21.2,
+        "mean_reporting_pct": 70.14,
+        "median_reporting_pct": 87.07,
+        "min_reporting_pct": 0.0,
+        "weeks": 936,
+        "weeks_below_50pct_reporting": 192,
+        "weeks_below_80pct_reporting": 279,
+        "zero_admissions": 127
+      },
+      "mandatory_2022_2024": {
+        "blank_admissions": 0,
+        "date_max": "2024-04-27",
+        "date_min": "2022-02-05",
+        "mean_admissions": 208.11,
+        "mean_reporting_pct": 92.13,
+        "median_reporting_pct": 92.16,
+        "min_reporting_pct": 80.78,
+        "weeks": 1404,
+        "weeks_below_50pct_reporting": 0,
+        "weeks_below_80pct_reporting": 0,
+        "zero_admissions": 0
+      },
+      "mandatory_post_2024_11": {
+        "blank_admissions": 0,
+        "date_max": "2026-12-05",
+        "date_min": "2024-11-09",
+        "mean_admissions": 449.58,
+        "mean_reporting_pct": 91.32,
+        "median_reporting_pct": 91.67,
+        "min_reporting_pct": 72.5,
+        "weeks": 1308,
+        "weeks_below_50pct_reporting": 0,
+        "weeks_below_80pct_reporting": 22,
+        "zero_admissions": 2
+      },
+      "voluntary_transition_2024": {
+        "blank_admissions": 17,
+        "date_max": "2024-11-02",
+        "date_min": "2024-05-04",
+        "mean_admissions": 23.73,
+        "mean_reporting_pct": 39.79,
+        "median_reporting_pct": 36.06,
+        "min_reporting_pct": 0.0,
+        "weeks": 324,
+        "weeks_below_50pct_reporting": 212,
+        "weeks_below_80pct_reporting": 289,
+        "zero_admissions": 40
+      }
+    },
+    "missingness": {
+      "flu_admissions": {
+        "missing_count": 108,
+        "missing_pct": 2.502
+      },
+      "flu_admissions_adult": {
+        "missing_count": 2373,
+        "missing_pct": 54.981
+      },
+      "flu_admissions_ped": {
+        "missing_count": 2374,
+        "missing_pct": 55.005
+      },
+      "flu_facilities_reporting": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "flu_icu_patients": {
+        "missing_count": 108,
+        "missing_pct": 2.502
+      },
+      "flu_inpatients": {
+        "missing_count": 116,
+        "missing_pct": 2.688
+      },
+      "flu_reporting_pct": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "inpatient_beds": {
+        "missing_count": 9,
+        "missing_pct": 0.209
+      },
+      "pct_flu_inpatient_beds": {
+        "missing_count": 116,
+        "missing_pct": 2.688
+      },
+      "pct_inpatient_beds_occupied": {
+        "missing_count": 9,
+        "missing_pct": 0.209
+      }
+    },
+    "overview": {
+      "date_max": "2026-12-12",
+      "date_min": "2020-08-08",
+      "duplicate_jurisdiction_weeks": 0,
+      "finalized_date_max": "2026-12-05",
+      "jurisdictions_count": 13,
+      "model_jurisdictions": [
+        "CA",
+        "NY",
+        "TX",
+        "FL",
+        "IL",
+        "PA",
+        "OH",
+        "GA",
+        "NC",
+        "MI",
+        "WA",
+        "MA"
+      ],
+      "model_panel_share_of_usa_mean": 0.5651,
+      "model_panel_share_of_usa_median": 0.5719,
+      "provisional_right_edge_weeks": [
+        "2026-12-12"
+      ],
+      "rows_finalized": 4303,
+      "rows_total": 4316
+    }
+  },
+  "limitations": "Historical hospital operations research study only; never patient or clinical advice. CDC NHSN ua7e-t2fy publishes revised archival counts rather than frozen as-reported vintages, so real-time reporting backfill revisions are not captured in this offline snapshot. The 2024-05 to 2024-11 voluntary NHSN reporting pause caused steep coverage drops and is excluded from training; trailing provisional week(s) (2026-12-12) are excluded from evaluation. The 2024-2025 influenza season exceeded 2022-2024 training peaks roughly twofold, making turning-point errors larger during peak surge weeks.",
+  "methodology": "Pooled expanding-window walk-forward forecasting (pooled_poisson_glm) benchmarked against persistence on 12 major US jurisdictions from CDC NHSN (ua7e-t2fy). For target week t and horizon h in [1, 2], strict cutoff issue_date = t - h weeks enforces zero future leakage across lagged admissions, inpatient/ICU context, reporting coverage, model fitting, and log-scale conformal prediction intervals (80% nominal central coverage). Low-coverage voluntary transition and early-ramp weeks (<50% reporting) are excluded from training targets; alert level controls are derived strictly from pre-held-out mandatory training weeks (2022-02-05 to 2024-04-27).",
+  "model_comparison_by_horizon": {
+    "1": {
+      "damped_trend_log_ridge": {
+        "baseline_mae": 112.27,
+        "baseline_rmse": 232.85,
+        "mae": 103.15,
+        "mae_skill": 0.0812,
+        "mape_ge10_pct": 24.77,
+        "n": 1308,
+        "rmse": 238.67
+      },
+      "local_log_growth_ridge": {
+        "baseline_mae": 112.27,
+        "baseline_rmse": 232.85,
+        "mae": 102.9,
+        "mae_skill": 0.0834,
+        "mape_ge10_pct": 24.98,
+        "n": 1308,
+        "rmse": 240.2
+      },
+      "persistence": {
+        "baseline_mae": 112.27,
+        "baseline_rmse": 232.85,
+        "mae": 112.27,
+        "mae_skill": 0.0,
+        "mape_ge10_pct": 28.84,
+        "n": 1308,
+        "rmse": 232.85
+      },
+      "pooled_log_growth_ridge": {
+        "baseline_mae": 112.27,
+        "baseline_rmse": 232.85,
+        "mae": 103.7,
+        "mae_skill": 0.0763,
+        "mape_ge10_pct": 24.37,
+        "n": 1308,
+        "rmse": 247.21
+      },
+      "pooled_poisson_glm": {
+        "baseline_mae": 112.27,
+        "baseline_rmse": 232.85,
+        "mae": 85.7,
+        "mae_skill": 0.2366,
+        "mape_ge10_pct": 26.34,
+        "n": 1308,
+        "rmse": 200.3
+      }
+    },
+    "2": {
+      "damped_trend_log_ridge": {
+        "baseline_mae": 199.38,
+        "baseline_rmse": 410.12,
+        "mae": 168.49,
+        "mae_skill": 0.1549,
+        "mape_ge10_pct": 37.0,
+        "n": 1308,
+        "rmse": 386.41
+      },
+      "local_log_growth_ridge": {
+        "baseline_mae": 199.38,
+        "baseline_rmse": 410.12,
+        "mae": 164.23,
+        "mae_skill": 0.1763,
+        "mape_ge10_pct": 35.32,
+        "n": 1308,
+        "rmse": 385.86
+      },
+      "persistence": {
+        "baseline_mae": 199.38,
+        "baseline_rmse": 410.12,
+        "mae": 199.38,
+        "mae_skill": 0.0,
+        "mape_ge10_pct": 47.52,
+        "n": 1308,
+        "rmse": 410.12
+      },
+      "pooled_log_growth_ridge": {
+        "baseline_mae": 199.38,
+        "baseline_rmse": 410.12,
+        "mae": 165.67,
+        "mae_skill": 0.1691,
+        "mape_ge10_pct": 35.73,
+        "n": 1308,
+        "rmse": 393.63
+      },
+      "pooled_poisson_glm": {
+        "baseline_mae": 199.38,
+        "baseline_rmse": 410.12,
+        "mae": 155.49,
+        "mae_skill": 0.2201,
+        "mape_ge10_pct": 39.1,
+        "n": 1308,
+        "rmse": 378.56
+      }
+    }
+  },
+  "model_selection": {
+    "best_per_horizon": {
+      "1": "pooled_poisson_glm",
+      "2": "pooled_poisson_glm"
+    },
+    "feature_columns": [
+      "log_y_lag0",
+      "log_y_diff1",
+      "log_y_diff2",
+      "log_y_diff3",
+      "log_y_from_roll4",
+      "log_inpt_minus_adm",
+      "log_icu_minus_adm",
+      "reporting_pct_lag0",
+      "low_reporting_lag0",
+      "target_sin1",
+      "target_cos1",
+      "target_sin2",
+      "target_cos2",
+      "lag0_sin1",
+      "lag0_cos1"
+    ],
+    "interval_method": "Per-jurisdiction empirical-Bayes shrunk conformal quantiles of strictly prior log-scale residuals (target_week <= issue_date), shrunk toward pooled global quantiles with weight n_g / (n_g + 20) and finite-sample scaling.",
+    "nominal_interval_coverage": 0.8,
+    "primary_model": "pooled_poisson_glm"
+  },
+  "observation_cutoff": {
+    "definition": "issue_date = target_week - horizon * 7 days",
+    "finalized_date_max": "2026-12-05",
+    "held_out_start": "2024-11-09",
+    "horizons_weeks": [
+      1,
+      2
+    ],
+    "provisional_excluded_weeks": [
+      "2026-12-12"
+    ],
+    "train_min_reporting_pct": 50.0
+  },
+  "overall_evaluation_by_horizon": {
+    "1": {
+      "baseline_mae": 112.27,
+      "baseline_rmse": 232.85,
+      "coverage": 0.789,
+      "mae": 85.7,
+      "mae_skill": 0.2366,
+      "mape_ge10_pct": 26.34,
+      "mean_interval_width": 327.44,
+      "n": 1308,
+      "rmse": 200.3
+    },
+    "2": {
+      "baseline_mae": 199.38,
+      "baseline_rmse": 410.12,
+      "coverage": 0.8066,
+      "mae": 155.49,
+      "mae_skill": 0.2201,
+      "mape_ge10_pct": 39.1,
+      "mean_interval_width": 526.57,
+      "n": 1308,
+      "rmse": 378.56
+    }
+  },
+  "per_jurisdiction_controls": {
+    "CA": {
+      "default": 300,
+      "max": 6350,
+      "min": 50,
+      "step": 50
+    },
+    "FL": {
+      "default": 500,
+      "max": 3000,
+      "min": 50,
+      "step": 50
+    },
+    "GA": {
+      "default": 125,
+      "max": 2275,
+      "min": 25,
+      "step": 25
+    },
+    "IL": {
+      "default": 175,
+      "max": 2200,
+      "min": 25,
+      "step": 25
+    },
+    "MA": {
+      "default": 175,
+      "max": 1575,
+      "min": 25,
+      "step": 25
+    },
+    "MI": {
+      "default": 175,
+      "max": 2350,
+      "min": 25,
+      "step": 25
+    },
+    "NC": {
+      "default": 90,
+      "max": 2160,
+      "min": 10,
+      "step": 10
+    },
+    "NY": {
+      "default": 300,
+      "max": 3800,
+      "min": 50,
+      "step": 50
+    },
+    "OH": {
+      "default": 200,
+      "max": 1950,
+      "min": 25,
+      "step": 25
+    },
+    "PA": {
+      "default": 225,
+      "max": 2600,
+      "min": 25,
+      "step": 25
+    },
+    "TX": {
+      "default": 550,
+      "max": 5450,
+      "min": 50,
+      "step": 50
+    },
+    "WA": {
+      "default": 60,
+      "max": 1480,
+      "min": 10,
+      "step": 10
+    }
+  },
+  "per_jurisdiction_metrics": {
+    "CA": {
+      "1": {
+        "baseline_mae": 161.68,
+        "baseline_rmse": 291.82,
+        "coverage": 0.9083,
+        "mae": 130.07,
+        "mae_skill": 0.1955,
+        "mape_ge10_pct": 15.03,
+        "mean_interval_width": 511.79,
+        "n": 109,
+        "rmse": 271.11
+      },
+      "2": {
+        "baseline_mae": 291.61,
+        "baseline_rmse": 511.87,
+        "coverage": 0.8807,
+        "mae": 219.04,
+        "mae_skill": 0.2489,
+        "mape_ge10_pct": 22.94,
+        "mean_interval_width": 788.84,
+        "n": 109,
+        "rmse": 471.12
+      }
+    },
+    "FL": {
+      "1": {
+        "baseline_mae": 159.69,
+        "baseline_rmse": 259.23,
+        "coverage": 0.844,
+        "mae": 117.04,
+        "mae_skill": 0.2671,
+        "mape_ge10_pct": 14.12,
+        "mean_interval_width": 421.93,
+        "n": 109,
+        "rmse": 222.9
+      },
+      "2": {
+        "baseline_mae": 280.0,
+        "baseline_rmse": 456.94,
+        "coverage": 0.8165,
+        "mae": 210.73,
+        "mae_skill": 0.2474,
+        "mape_ge10_pct": 23.45,
+        "mean_interval_width": 772.64,
+        "n": 109,
+        "rmse": 414.31
+      }
+    },
+    "GA": {
+      "1": {
+        "baseline_mae": 65.32,
+        "baseline_rmse": 143.67,
+        "coverage": 0.7615,
+        "mae": 61.07,
+        "mae_skill": 0.0651,
+        "mape_ge10_pct": 32.04,
+        "mean_interval_width": 194.7,
+        "n": 109,
+        "rmse": 134.59
+      },
+      "2": {
+        "baseline_mae": 114.82,
+        "baseline_rmse": 241.24,
+        "coverage": 0.7706,
+        "mae": 104.52,
+        "mae_skill": 0.0897,
+        "mape_ge10_pct": 43.03,
+        "mean_interval_width": 301.92,
+        "n": 109,
+        "rmse": 247.63
+      }
+    },
+    "IL": {
+      "1": {
+        "baseline_mae": 95.31,
+        "baseline_rmse": 181.55,
+        "coverage": 0.6606,
+        "mae": 77.8,
+        "mae_skill": 0.1838,
+        "mape_ge10_pct": 50.25,
+        "mean_interval_width": 322.94,
+        "n": 109,
+        "rmse": 158.39
+      },
+      "2": {
+        "baseline_mae": 164.71,
+        "baseline_rmse": 315.8,
+        "coverage": 0.7523,
+        "mae": 143.27,
+        "mae_skill": 0.1301,
+        "mape_ge10_pct": 52.67,
+        "mean_interval_width": 471.64,
+        "n": 109,
+        "rmse": 317.81
+      }
+    },
+    "MA": {
+      "1": {
+        "baseline_mae": 56.66,
+        "baseline_rmse": 118.36,
+        "coverage": 0.7339,
+        "mae": 39.78,
+        "mae_skill": 0.2979,
+        "mape_ge10_pct": 30.61,
+        "mean_interval_width": 174.99,
+        "n": 109,
+        "rmse": 90.68
+      },
+      "2": {
+        "baseline_mae": 101.38,
+        "baseline_rmse": 212.65,
+        "coverage": 0.789,
+        "mae": 77.85,
+        "mae_skill": 0.2321,
+        "mape_ge10_pct": 46.6,
+        "mean_interval_width": 264.96,
+        "n": 109,
+        "rmse": 187.39
+      }
+    },
+    "MI": {
+      "1": {
+        "baseline_mae": 68.66,
+        "baseline_rmse": 131.47,
+        "coverage": 0.789,
+        "mae": 49.41,
+        "mae_skill": 0.2804,
+        "mape_ge10_pct": 40.73,
+        "mean_interval_width": 216.94,
+        "n": 109,
+        "rmse": 105.56
+      },
+      "2": {
+        "baseline_mae": 117.37,
+        "baseline_rmse": 230.09,
+        "coverage": 0.7706,
+        "mae": 96.93,
+        "mae_skill": 0.1741,
+        "mape_ge10_pct": 56.61,
+        "mean_interval_width": 373.65,
+        "n": 109,
+        "rmse": 215.46
+      }
+    },
+    "NC": {
+      "1": {
+        "baseline_mae": 98.55,
+        "baseline_rmse": 225.34,
+        "coverage": 0.7339,
+        "mae": 81.69,
+        "mae_skill": 0.1711,
+        "mape_ge10_pct": 27.86,
+        "mean_interval_width": 288.92,
+        "n": 109,
+        "rmse": 202.59
+      },
+      "2": {
+        "baseline_mae": 182.39,
+        "baseline_rmse": 394.78,
+        "coverage": 0.7706,
+        "mae": 147.28,
+        "mae_skill": 0.1925,
+        "mape_ge10_pct": 44.17,
+        "mean_interval_width": 470.12,
+        "n": 109,
+        "rmse": 406.1
+      }
+    },
+    "NY": {
+      "1": {
+        "baseline_mae": 151.44,
+        "baseline_rmse": 308.03,
+        "coverage": 0.7615,
+        "mae": 102.41,
+        "mae_skill": 0.3237,
+        "mape_ge10_pct": 24.01,
+        "mean_interval_width": 421.81,
+        "n": 109,
+        "rmse": 234.25
+      },
+      "2": {
+        "baseline_mae": 280.05,
+        "baseline_rmse": 560.43,
+        "coverage": 0.8257,
+        "mae": 191.74,
+        "mae_skill": 0.3153,
+        "mape_ge10_pct": 30.1,
+        "mean_interval_width": 606.95,
+        "n": 109,
+        "rmse": 452.89
+      }
+    },
+    "OH": {
+      "1": {
+        "baseline_mae": 120.23,
+        "baseline_rmse": 238.58,
+        "coverage": 0.7982,
+        "mae": 82.13,
+        "mae_skill": 0.3169,
+        "mape_ge10_pct": 25.18,
+        "mean_interval_width": 339.71,
+        "n": 109,
+        "rmse": 185.04
+      },
+      "2": {
+        "baseline_mae": 214.15,
+        "baseline_rmse": 435.65,
+        "coverage": 0.8073,
+        "mae": 170.35,
+        "mae_skill": 0.2045,
+        "mape_ge10_pct": 65.96,
+        "mean_interval_width": 611.91,
+        "n": 109,
+        "rmse": 401.73
+      }
+    },
+    "PA": {
+      "1": {
+        "baseline_mae": 164.17,
+        "baseline_rmse": 302.74,
+        "coverage": 0.8073,
+        "mae": 118.44,
+        "mae_skill": 0.2785,
+        "mape_ge10_pct": 18.79,
+        "mean_interval_width": 489.42,
+        "n": 109,
+        "rmse": 244.06
+      },
+      "2": {
+        "baseline_mae": 291.4,
+        "baseline_rmse": 535.12,
+        "coverage": 0.8624,
+        "mae": 226.22,
+        "mae_skill": 0.2237,
+        "mape_ge10_pct": 27.74,
+        "mean_interval_width": 806.15,
+        "n": 109,
+        "rmse": 478.72
+      }
+    },
+    "TX": {
+      "1": {
+        "baseline_mae": 175.51,
+        "baseline_rmse": 340.66,
+        "coverage": 0.844,
+        "mae": 141.16,
+        "mae_skill": 0.1957,
+        "mape_ge10_pct": 15.97,
+        "mean_interval_width": 428.29,
+        "n": 109,
+        "rmse": 321.29
+      },
+      "2": {
+        "baseline_mae": 302.75,
+        "baseline_rmse": 580.09,
+        "coverage": 0.844,
+        "mae": 232.05,
+        "mae_skill": 0.2335,
+        "mape_ge10_pct": 24.5,
+        "mean_interval_width": 670.73,
+        "n": 109,
+        "rmse": 559.44
+      }
+    },
+    "WA": {
+      "1": {
+        "baseline_mae": 29.97,
+        "baseline_rmse": 55.67,
+        "coverage": 0.8257,
+        "mae": 27.37,
+        "mae_skill": 0.0867,
+        "mape_ge10_pct": 25.14,
+        "mean_interval_width": 117.79,
+        "n": 109,
+        "rmse": 52.55
+      },
+      "2": {
+        "baseline_mae": 51.92,
+        "baseline_rmse": 94.46,
+        "coverage": 0.789,
+        "mae": 45.95,
+        "mae_skill": 0.1149,
+        "mape_ge10_pct": 38.27,
+        "mean_interval_width": 179.32,
+        "n": 109,
+        "rmse": 92.96
+      }
+    }
+  },
+  "provenance": {
+    "blank_flu_admissions_all_source": 899,
+    "blank_flu_admissions_model_jurisdictions": 108,
+    "dataset_id": "ua7e-t2fy",
+    "dataset_name": "CDC NHSN Weekly Hospital Respiratory Data (HRD) Metrics by Jurisdiction",
+    "date_max": "2026-12-12",
+    "date_min": "2020-08-08",
+    "exclusions": [],
+    "fetched_at_utc": "2026-12-26T14:00:14.259406+00:00",
+    "finalized_date_max": "2026-12-05",
+    "jurisdictions_excluded_from_compact_csv": [
+      "AK",
+      "AL",
+      "AR",
+      "AS",
+      "AZ",
+      "CO",
+      "CT",
+      "DC",
+      "DE",
+      "GU",
+      "HI",
+      "IA",
+      "ID",
+      "IN",
+      "KS",
+      "KY",
+      "LA",
+      "MD",
+      "ME",
+      "MN",
+      "MO",
+      "MP",
+      "MS",
+      "MT",
+      "ND",
+      "NE",
+      "NH",
+      "NJ",
+      "NM",
+      "NV",
+      "OK",
+      "OR",
+      "PR",
+      "REGION 1",
+      "REGION 10",
+      "REGION 2",
+      "REGION 3",
+      "REGION 4",
+      "REGION 5",
+      "REGION 6",
+      "REGION 7",
+      "REGION 8",
+      "REGION 9",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "UT",
+      "VA",
+      "VI",
+      "VT",
+      "WI",
+      "WV",
+      "WY"
+    ],
+    "jurisdictions_retained": [
+      "CA",
+      "FL",
+      "GA",
+      "IL",
+      "MA",
+      "MI",
+      "NC",
+      "NY",
+      "OH",
+      "PA",
+      "TX",
+      "USA",
+      "WA"
+    ],
+    "jurisdictions_total_in_source": 67,
+    "model_jurisdictions": [
+      "CA",
+      "NY",
+      "TX",
+      "FL",
+      "IL",
+      "PA",
+      "OH",
+      "GA",
+      "NC",
+      "MI",
+      "WA",
+      "MA"
+    ],
+    "normalized_all_row_count": 22244,
+    "normalized_subset_path": "data/processed/nhsn_flu_weekly.csv",
+    "normalized_subset_row_count": 4316,
+    "normalized_subset_sha256": "9b82456e45dbfe3b579526dc705b7dd50ea4059e670b0e178db65526e23f2055",
+    "normalized_subset_size_bytes": 549574,
+    "provisional_right_edge_weeks": [
+      "2026-12-12"
+    ],
+    "provisional_rule": "Trailing weeks where the median across model jurisdictions of (reporting_pct / jurisdiction_prior_8wk_median_reporting_pct) drops below 0.95 or any model jurisdiction drops below 0.88.",
+    "raw_row_count": 22244,
+    "raw_sha256": "722f3fdfff29ef7d75cd00abeaeac6c1c50fa4866ae71c9b879fa2b9d189a57e",
+    "raw_size_bytes": 9885278,
+    "reporting_regimes": {
+      "early_ramp_pre_2022_02": "< 2022-02-05 (early NHSN flu reporting ramp; sparse in several states)",
+      "mandatory_2022_2024": "2022-02-05 to before 2024-05-04 (mandatory HHS/NHSN influenza admissions reporting)",
+      "mandatory_post_2024_11": ">= 2024-11-09 (renewed mandatory CMS/NHSN reporting)",
+      "voluntary_transition_2024": "2024-05-04 to before 2024-11-09 (voluntary interim NHSN reporting pause/transition)"
+    },
+    "selected_columns": [
+      "weekendingdate",
+      "jurisdiction",
+      "respseason",
+      "totalconfflunewadm",
+      "totalconfflunewadmadult",
+      "totalconfflunewadmped",
+      "totalconfflunewadmhosprep",
+      "totalconfflunewadmperchosprep",
+      "totalconfflunewadmper100k",
+      "totalconffluhosppats",
+      "totalconffluicupats",
+      "pctconffluinptbeds",
+      "pctinptbedsocc",
+      "numinptbeds",
+      "numinptbedshosprep",
+      "numinptbedsperchosprep"
+    ],
+    "series_note": "CDC NHSN ua7e-t2fy reports revised historical weekly counts rather than frozen as-reported vintages. Evaluation enforces strict cutoff dates (issue_date = target_week - horizon weeks) on the revised series; real-time backfill revision error is not directly observable in this snapshot.",
+    "series_type": "revised_archival_series",
+    "source_api_url": "https://data.cdc.gov/resource/ua7e-t2fy.json",
+    "source_csv_url": "https://data.cdc.gov/api/views/ua7e-t2fy/rows.csv?accessType=DOWNLOAD",
+    "source_page_url": "https://data.cdc.gov/Public-Health-Surveillance/Weekly-Hospital-Respiratory-Data-HRD-Metrics-by-Ju/ua7e-t2fy",
+    "source_query_url": "https://data.cdc.gov/resource/ua7e-t2fy.json?$select=weekendingdate,jurisdiction,respseason,totalconfflunewadm,totalconfflunewadmadult,totalconfflunewadmped,totalconfflunewadmhosprep,totalconfflunewadmperchosprep,totalconfflunewadmper100k,totalconffluhosppats,totalconffluicupats,pctconffluinptbeds,pctinptbedsocc,numinptbeds,numinptbedshosprep,numinptbedsperchosprep&$order=weekendingdate%20ASC,jurisdiction%20ASC",
+    "unique_weeks": 332,
+    "units": "weekly confirmed influenza hospital admissions (count)",
+    "unknown_jurisdiction_codes": [
+      "REGION 1",
+      "REGION 10",
+      "REGION 2",
+      "REGION 3",
+      "REGION 4",
+      "REGION 5",
+      "REGION 6",
+      "REGION 7",
+      "REGION 8",
+      "REGION 9"
+    ]
+  },
+  "seasonal_breakdown_by_horizon": {
+    "1": [
+      {
+        "baseline_mae": 135.98,
+        "baseline_rmse": 262.71,
+        "coverage": 0.8174,
+        "date_max": "2025-09-27",
+        "date_min": "2024-11-09",
+        "mae": 104.14,
+        "mae_skill": 0.2342,
+        "mape_ge10_pct": 22.95,
+        "mean_interval_width": 422.66,
+        "n": 564,
+        "rmse": 233.37,
+        "season": "2024-2025"
+      },
+      {
+        "baseline_mae": 90.93,
+        "baseline_rmse": 213.75,
+        "coverage": 0.7358,
+        "date_max": "2026-10-03",
+        "date_min": "2025-10-04",
+        "mae": 71.11,
+        "mae_skill": 0.218,
+        "mape_ge10_pct": 31.31,
+        "mean_interval_width": 227.47,
+        "n": 636,
+        "rmse": 179.59,
+        "season": "2025-2026"
+      },
+      {
+        "baseline_mae": 114.06,
+        "baseline_rmse": 164.87,
+        "coverage": 0.9537,
+        "date_max": "2026-12-05",
+        "date_min": "2026-10-10",
+        "mae": 75.33,
+        "mae_skill": 0.3396,
+        "mape_ge10_pct": 16.48,
+        "mean_interval_width": 418.87,
+        "n": 108,
+        "rmse": 107.61,
+        "season": "2026-2027"
+      }
+    ],
+    "2": [
+      {
+        "baseline_mae": 242.23,
+        "baseline_rmse": 466.95,
+        "coverage": 0.8174,
+        "date_max": "2025-09-27",
+        "date_min": "2024-11-09",
+        "mae": 187.74,
+        "mae_skill": 0.2249,
+        "mape_ge10_pct": 37.65,
+        "mean_interval_width": 653.94,
+        "n": 564,
+        "rmse": 432.97,
+        "season": "2024-2025"
+      },
+      {
+        "baseline_mae": 160.0,
+        "baseline_rmse": 372.52,
+        "coverage": 0.7642,
+        "date_max": "2026-10-03",
+        "date_min": "2025-10-04",
+        "mae": 134.94,
+        "mae_skill": 0.1567,
+        "mape_ge10_pct": 43.65,
+        "mean_interval_width": 394.56,
+        "n": 636,
+        "rmse": 352.69,
+        "season": "2025-2026"
+      },
+      {
+        "baseline_mae": 207.47,
+        "baseline_rmse": 284.95,
+        "coverage": 1.0,
+        "date_max": "2026-12-05",
+        "date_min": "2026-10-10",
+        "mae": 108.15,
+        "mae_skill": 0.4787,
+        "mape_ge10_pct": 21.77,
+        "mean_interval_width": 638.85,
+        "n": 108,
+        "rmse": 155.17,
+        "season": "2026-2027"
+      }
+    ]
+  },
+  "series_note": "CDC NHSN ua7e-t2fy reports revised historical weekly counts rather than frozen as-reported vintages. Evaluation enforces strict cutoff dates (issue_date = target_week - horizon weeks) on the revised series; real-time backfill revision error is not directly observable in this snapshot.",
+  "series_type": "revised_archival_series",
+  "source": "CDC NHSN Weekly Hospital Respiratory Data (HRD) Metrics by Jurisdiction (ua7e-t2fy)",
+  "source_api_url": "https://data.cdc.gov/resource/ua7e-t2fy.json",
+  "source_url": "https://data.cdc.gov/Public-Health-Surveillance/Weekly-Hospital-Respiratory-Data-HRD-Metrics-by-Ju/ua7e-t2fy",
+  "units": "weekly confirmed influenza hospital admissions (count)"
+}
