@@ -31,3 +31,7 @@ Python 3.11 with uv, pyproject.toml (package=false), uv.lock, FastAPI, pytest, R
   - `bounds` and `control` remain invariant under `start`/`end`/`level` query filters. Invalid/empty combinations return HTTP 400/422.
 - **Commands & verification:** `uv sync --python 3.11`, `uv run --locked ruff check engine tests` (pass), `uv run --locked ruff format --check engine tests` (pass), `uv run --locked pytest -v` (30 passed, 1 Starlette deprecation warning).
 - **Limitations:** Historical operations study only (never clinical advice). CDC NHSN `ua7e-t2fy` is a revised archival series (no frozen as-reported vintages). `2024-05`..`2024-11` voluntary reporting pause is excluded from training. Provisional trailing week `2026-12-12` is excluded from scoring. Per-jurisdiction 80% interval coverage ranges from `0.661` (`IL` H1) to `0.908` (`CA` H1).
+
+## Web application
+
+The lead implemented the React and TypeScript client in `web/src`. The scenario controls query the service with the selected assumptions. The record explorer, case view, charts and exports share a single response. `serve.py` mounts compiled assets after the API routes. Run `npm --prefix web run build` and `npm --prefix web test` to exercise the production bundle.
