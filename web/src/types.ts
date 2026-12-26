@@ -114,11 +114,13 @@ export const month = (d: string) =>
     timeZone: "UTC",
   });
 export const delta = (a: number, b: number) =>
-  b === 0
-    ? "No baseline error"
-    : pct(Math.abs(a - b) / b) +
-      (a <= b ? " lower" : " higher") +
-      " than baseline";
+  a === b
+    ? "Matches baseline error"
+    : b === 0
+      ? "Baseline error was zero"
+      : (Math.abs(a - b) / b < 0.0005 ? "<0.1%" : pct(Math.abs(a - b) / b)) +
+        (a < b ? " lower" : " higher") +
+        " than baseline";
 export function params(v: object) {
   const u = new URLSearchParams();
   for (const [k, val] of Object.entries(v))

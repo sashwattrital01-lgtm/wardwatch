@@ -140,3 +140,77 @@ test("compares a different state, horizon and alert week", async ({ page }) => {
   await page.locator(".tile").nth(3).click();
   await expect(page.locator(".tile.selected")).toHaveCount(1);
 });
+
+test("checks all KPI values, keyboard navigation and a single observation against the API", async ({
+  page,
+}) => {
+  const replay = () =>
+    page
+      .waitForResponse((r) => r.url().includes("/api/v1/replay") && r.ok())
+      .then((r) => r.json());
+  const num = (x, n = 0) =>
+    x.toLocaleString("en-US", {
+      minimumFractionDigits: n,
+      maximumFractionDigits: n,
+    });
+  const cards = (d) => {
+    const s = d.summary,
+      coverage = num(s.coverage * 100, 1) + "%";
+    return [
+      num(Math.max(...d.rows.map((r) => r.actual))),
+      s.hits + " / " + (s.hits + s.misses),
+      num(s.mae, 1),
+      coverage,
+    ];
+  };
+  const verify = async (d) => {
+    await ready(page);
+    await expect(page.locator(".stat strong")).toHaveText(cards(d));
+    await expect(page.locator(".detail .marks")).toBeVisible();
+    expect(await page.locator("main").innerText()).not.toMatch(
+      /NaN|undefined|Infinity/,
+    );
+  };
+  const start = replay();
+  await page.goto("/");
+  const initial = await start;
+  await verify(initial);
+  const graph = page.locator(".history .plot");
+  const picker = page.getByLabel("Selected observation", { exact: true });
+  await picker.selectOption(initial.rows[0].date);
+  await graph.focus();
+  await graph.press("ArrowRight");
+  await graph.press("Enter");
+  await expect(picker).toHaveValue(initial.rows[1].date);
+
+  const end = replay();
+  await page.locator("#level").press("End");
+  const response = await end;
+  await verify(response);
+
+  const target = response.rows.at(-1);
+  await page.getByRole("button", { name: "Date range" }).click();
+  await page.getByLabel("Range start", { exact: true }).press("End");
+  await expect(page.getByLabel("From", { exact: true })).toHaveValue(
+    await page.getByLabel("Through", { exact: true }).inputValue(),
+  );
+  await page.getByLabel("From", { exact: true }).fill(target.date);
+  await page.getByLabel("Through", { exact: true }).fill(target.date);
+  const single = replay();
+  await page.getByRole("button", { name: "Apply dates" }).click();
+  const result = await single;
+  expect(result.rows).toHaveLength(1);
+  await verify(result);
+
+  await expect(
+    page.getByRole("button", { name: "Next observation" }),
+  ).toBeDisabled();
+  await expect(
+    page.getByRole("button", { name: "Previous observation" }),
+  ).toBeDisabled();
+  await graph.focus();
+  await graph.press("ArrowLeft");
+  await expect(graph.locator(".tooltip")).toBeVisible();
+  await page.getByRole("button", { name: "Records" }).click();
+  await expect(page.locator("tbody tr")).toHaveCount(1);
+});
